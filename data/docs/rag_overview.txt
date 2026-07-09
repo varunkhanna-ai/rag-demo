@@ -1,0 +1,17 @@
+RAG, which stands for Retrieval-Augmented Generation, is a technique that improves large language model answers by grounding them in external documents. Instead of relying only on the model's parametric memory, RAG retrieves relevant text and feeds it into the model as context. This reduces hallucination and lets the system answer questions about private or up-to-date data.
+
+The typical RAG pipeline has three stages. First, a knowledge base is split into chunks and each chunk is converted into a numeric vector with an embedding model. Second, those vectors are stored in a vector database. Third, at query time the user question is embedded, the most similar chunks are retrieved, and a generator combines them with the question to produce the final answer.
+
+Chunking is the process of breaking long documents into smaller pieces. Good chunk sizes matter: too large and retrieval becomes imprecise, too small and context is lost. A common strategy is to use overlapping windows of a few hundred tokens so that relevant information is not split across boundaries.
+
+Embeddings are dense vector representations of text produced by a neural model. Texts with similar meaning land close together in vector space. Cosine similarity is the standard way to compare two embedding vectors, measuring the angle between them regardless of their length.
+
+A vector store is a database optimized for nearest-neighbor search over embedding vectors. Popular options include FAISS, Chroma, Pinecone, Weaviate, and pgvector. For small demos you can compute cosine similarity directly in memory without any external service.
+
+Retrieval quality depends on both the embedding model and the chunking strategy. If the retriever returns irrelevant passages, the generator cannot recover, so evaluation of the retrieval step is as important as evaluation of the final answer.
+
+RAG is commonly used for question answering over company documents, technical support bots, legal and medical assistants, and any chatbot that must cite its sources. By returning the source passages alongside the answer, RAG makes outputs verifiable.
+
+When the retrieved context is insufficient, a robust RAG system should say so rather than guessing. Adding a confidence check on the similarity scores helps decide whether to answer, ask a clarifying question, or abstain.
+
+Hybrid search combines keyword matching such as BM25 with dense vector retrieval. This blends the precision of exact term lookup with the semantic flexibility of embeddings, and often beats either method used alone.

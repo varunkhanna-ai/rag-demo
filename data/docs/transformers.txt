@@ -1,0 +1,11 @@
+The Transformer is the neural network architecture behind modern language models. Introduced in the 2017 paper "Attention Is All You Need", it replaces recurrence with self-attention, allowing the model to weigh every token against every other token in a sequence in parallel.
+
+Self-attention computes a weighted sum of input representations, where the weights come from the compatibility between a query and a set of keys. This lets the model capture long-range dependencies regardless of distance in the text. Multi-head attention runs several attention operations in parallel so the model can attend to different relationships at once.
+
+An embedding layer turns discrete tokens into dense vectors. Positional encodings are added so the model knows the order of tokens, since attention itself is permutation invariant. Without position information the sentence "the dog bit the man" would look the same as "the man bit the dog".
+
+The encoder stacks self-attention and feed-forward layers, while the decoder adds cross-attention over the encoder output and a causal mask so each token only attends to earlier tokens. This masking is what lets the model generate text one token at a time.
+
+Large language models are trained by predicting the next token on massive text corpora. After pretraining, they can be fine-tuned or prompted to perform many tasks. Scaling up parameters and data is what produced the big leaps in capability seen in recent models.
+
+Tokenization splits text into units the model can process. Subword algorithms like Byte-Pair Encoding keep the vocabulary small while handling rare words. The number of tokens roughly tracks the amount of text, and token counts drive both cost and context window limits.

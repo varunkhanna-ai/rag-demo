@@ -1,0 +1,6 @@
+numpy>=1.24
+
+# Optional — only needed for the visual UI / richer embeddings / real generation:
+# streamlit>=1.30.0
+# sentence-transformers>=2.2.0
+# openai>=1.0.0
